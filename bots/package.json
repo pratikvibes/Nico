@@ -1,0 +1,16 @@
+{
+  "name": "nico-bots",
+  "version": "1.0.0",
+  "description": "Nico background bots — deploy each on Render as a separate service",
+  "scripts": {
+    "ig-bot": "node instagram-reel-bot.js",
+    "tg-bot": "node telegram-forward-bot.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "node-telegram-bot-api": "^0.66.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

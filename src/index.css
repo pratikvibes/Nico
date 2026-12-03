@@ -1,0 +1,418 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── Deep black + electric purple ── */
+    --background: 0 0% 4%;
+    --foreground: 270 20% 93%;
+
+    --card: 260 8% 10%;
+    --card-foreground: 270 20% 93%;
+
+    --popover: 260 10% 8%;
+    --popover-foreground: 270 20% 93%;
+
+    --primary: 270 85% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 260 8% 14%;
+    --secondary-foreground: 270 15% 80%;
+
+    --muted: 260 8% 12%;
+    --muted-foreground: 265 10% 48%;
+
+    --accent: 280 90% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 260 10% 16%;
+    --input: 260 10% 13%;
+    --ring: 270 85% 60%;
+
+    --radius: 0.85rem;
+
+    --sidebar-background: 0 0% 3%;
+    --sidebar-foreground: 270 20% 93%;
+    --sidebar-primary: 270 85% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 260 8% 12%;
+    --sidebar-accent-foreground: 270 20% 93%;
+    --sidebar-border: 260 10% 14%;
+    --sidebar-ring: 270 85% 60%;
+
+    --chat-bubble-sent: 270 85% 58%;
+    --chat-bubble-received: 260 8% 11%;
+    --chat-input-bg: 260 10% 8%;
+    --online-dot: 142 71% 45%;
+    --link-color: 270 100% 75%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Noto Color Emoji', sans-serif;
+    background-color: hsl(0, 0%, 4%);
+  }
+
+  h1, h2, h3, h4, h5, h6,
+  .font-bold, .font-semibold {
+    font-family: 'Syne', sans-serif;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(270 85% 60% / 0.3);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(270 85% 60% / 0.6);
+}
+
+/* Chat animations */
+@keyframes message-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-message-in {
+  animation: message-in 0.2s ease-out;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes typing-dot {
+  0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+.animate-typing-dot {
+  animation: typing-dot 1.4s ease-in-out infinite;
+}
+
+@keyframes reaction-pop {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-reaction-pop {
+  animation: reaction-pop 0.3s ease-out;
+}
+
+@keyframes media-fade-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-media-in {
+  animation: media-fade-in 0.2s ease-out;
+}
+
+/* Voice message waveform animation */
+@keyframes waveform-pulse {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.3); }
+}
+
+.voice-waveform-bar {
+  animation: waveform-pulse 0.5s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+.voice-waveform-bar:nth-child(odd) {
+  animation-delay: 0.08s;
+}
+
+.voice-waveform-bar:nth-child(3n) {
+  animation-delay: 0.18s;
+}
+
+.voice-waveform-bar:nth-child(4n) {
+  animation-delay: 0.28s;
+}
+
+/* Shake animation */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-8px); }
+  30% { transform: translateX(8px); }
+  45% { transform: translateX(-6px); }
+  60% { transform: translateX(6px); }
+  75% { transform: translateX(-3px); }
+  90% { transform: translateX(3px); }
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-out;
+}
+
+/* Focus visible styles for accessibility */
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* Screen reader only text */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Seamless SVG pattern background — purple-tinted */
+.seamless-pattern {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("https://blog.1a23.com/wp-content/uploads/sites/2/2020/02/pattern-2.svg");
+  background-repeat: repeat repeat;
+  background-position: 0 0;
+  image-rendering: crisp-edges;
+  -webkit-image-rendering: crisp-edges;
+  filter: invert(1) sepia(1) saturate(3) hue-rotate(240deg) brightness(1.2);
+  transform: translateZ(0);
+}
+
+/* ─── Moai Rain Effect ─────────────────────────────────────────────────────── */
+@keyframes moai-fall {
+  0% {
+    transform: translateY(-80px) rotate(0deg);
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.moai-rain-drop {
+  position: absolute;
+  pointer-events: none;
+  animation: moai-fall linear forwards;
+  will-change: transform;
+}
+
+/* Invisible message reveal animation */
+@keyframes reveal-message {
+  0% { filter: blur(8px); opacity: 0.3; }
+  100% { filter: blur(0); opacity: 1; }
+}
+
+.invisible-message-hidden {
+  filter: blur(8px);
+  opacity: 0.3;
+  cursor: pointer;
+  transition: filter 0.4s ease, opacity 0.4s ease;
+  user-select: none;
+}
+
+.invisible-message-revealed {
+  animation: reveal-message 0.4s ease-out forwards;
+  cursor: default;
+}
+
+/* Reaction tooltip */
+@keyframes tooltip-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.reaction-tooltip {
+  animation: tooltip-in 0.15s ease-out;
+}
+
+/* Game message styles */
+.game-message {
+  @apply rounded-2xl overflow-hidden;
+}
+
+/* Game box - deep purple glass */
+.game-box {
+  background: linear-gradient(135deg, rgba(60, 10, 100, 0.7) 0%, rgba(90, 20, 160, 0.5) 100%);
+  border: 1px solid rgba(160, 80, 255, 0.3);
+  border-radius: 1rem;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 32px rgba(120, 40, 200, 0.25), inset 0 1px 0 rgba(255,255,255,0.04);
+  color: white;
+}
+
+/* Meme Train Effect */
+@keyframes meme-train-left {
+  0% {
+    transform: translateX(-120vw);
+    opacity: 0;
+  }
+  5% { opacity: 1; }
+  90% { opacity: 1; }
+  100% {
+    transform: translateX(120vw);
+    opacity: 0;
+  }
+}
+
+@keyframes meme-train-right {
+  0% {
+    transform: translateX(120vw);
+    opacity: 0;
+  }
+  5% { opacity: 1; }
+  90% { opacity: 1; }
+  100% {
+    transform: translateX(-120vw);
+    opacity: 0;
+  }
+}
+
+.meme-train-item {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+  text-shadow: 2px 2px 8px rgba(120, 40, 200, 0.8), -1px -1px 0 rgba(0,0,0,0.8);
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  animation-fill-mode: both;
+  animation-timing-function: linear;
+  color: #d8b4fe;
+}
+
+.meme-train-item[style*="--from-left: 1"] {
+  animation-name: meme-train-left;
+}
+
+.meme-train-item[style*="--from-left: 0"] {
+  animation-name: meme-train-right;
+}
+
+/* Admin panel — solid fallback so mobile browsers show content even if backdrop-filter fails */
+.admin-panel-bg {
+  background: rgba(8, 5, 16, 0.97);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .admin-panel-bg {
+    background: rgba(6, 4, 12, 0.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+}
+
+/* Scroll to bottom button bounce */
+@keyframes bounce-subtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.animate-bounce-subtle {
+  animation: bounce-subtle 1.5s ease-in-out infinite;
+}
+
+/* Incoming call slide-up animation */
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Popup scale-in animation */
+@keyframes popup-scale-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.85) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-popup-scale-in {
+  animation: popup-scale-in 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* emoji-mart dark theme override */
+em-emoji-picker {
+  --border-radius: 12px;
+  --category-icon-size: 18px;
+  --color-border: hsl(260, 10%, 16%);
+  --background-rgb: 10, 6, 20;
+  --rgb-accent: 160, 80, 255;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* Purple glow on primary buttons */
+.bg-primary {
+  box-shadow: 0 0 18px hsl(270 85% 60% / 0.25);
+}
+
+/* Card borders glow subtly */
+.border-border {
+  border-color: hsl(260 10% 16%);
+}
+
+/* Chat input — no glow on focus */
+input:focus, textarea:focus {
+  box-shadow: none;
+  outline: none;
+}
+
+/* Sent message bubble — deep purple */
+[class*="bg-\[hsl\(var\(--chat-bubble-sent\)"] {
+  background: linear-gradient(135deg, hsl(270, 85%, 52%), hsl(280, 90%, 45%));
+  box-shadow: 0 2px 12px hsl(270 85% 50% / 0.3);
+}
+
+/* Remove purple focus-within ring on chat input container */
+div:focus-within {
+  outline: none;
+  box-shadow: none;
+}
